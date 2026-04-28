@@ -1,0 +1,6 @@
+{
+  "observation_date": "2025-03-05T11:30:00.000Z",
+  "location": { "lat": 41.3851, "lon": 2.1734 },
+  "weight_kg": 12.5,
+  "material_type": "plastic"
+}

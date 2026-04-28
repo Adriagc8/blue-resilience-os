@@ -1,0 +1,13 @@
+{
+  "event_id": "550e8400-e29b-41d4-a716-446655440000",
+  "event_type": "cleanup_logged",
+  "source": "mobile-app",
+  "timestamp": "2025-03-05T12:00:00.000Z",
+  "schema_version": "1",
+  "payload": {
+    "observation_date": "2025-03-05T11:30:00.000Z",
+    "location": { "lat": 41.3851, "lon": 2.1734 },
+    "weight_kg": 12.5,
+    "material_type": "plastic"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "dataset_id": "ds-fed-001",
+  "source_uri": "https://example.org/datasets/odis-2025-03",
+  "ingestion_timestamp": "2025-03-05T09:00:00.000Z",
+  "summary": { "record_count": 1500, "bbox": [2.0, 41.0, 2.5, 41.5] }
+}

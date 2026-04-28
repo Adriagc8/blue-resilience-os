@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://blue-resilience/schemas/events/lab_result/v1.json",
+  "title": "lab_result payload v1",
+  "description": "Lab analysis result: sample_id, lab_id, analysis_type, results",
+  "type": "object",
+  "properties": {
+    "sample_id": {
+      "type": "string",
+      "description": "Unique identifier of the sample"
+    },
+    "lab_id": {
+      "type": "string",
+      "description": "Identifier of the lab"
+    },
+    "analysis_type": {
+      "type": "string",
+      "description": "Type of analysis performed"
+    },
+    "results": {
+      "type": "object",
+      "description": "Key-value map of result parameters",
+      "additionalProperties": { "type": "number" }
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the analysis was completed"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 }
+      },
+      "required": ["lat", "lon"]
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Optional additional metadata",
+      "additionalProperties": true
+    }
+  },
+  "required": ["sample_id", "lab_id", "analysis_type", "results", "timestamp"],
+  "additionalProperties": false
+}

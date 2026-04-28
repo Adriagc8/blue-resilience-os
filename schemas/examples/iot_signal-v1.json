@@ -1,0 +1,9 @@
+{
+  "sensor_id": "sensor-001",
+  "readings": [
+    { "type": "temperature", "value": 18.5, "unit": "celsius" },
+    { "type": "ph", "value": 7.2, "unit": "pH" }
+  ],
+  "timestamp": "2025-03-05T12:00:00.000Z",
+  "location": { "lat": 41.38, "lon": 2.17 }
+}

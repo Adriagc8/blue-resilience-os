@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://blue-resilience/schemas/events/iot_signal/v1.json",
+  "title": "iot_signal payload v1",
+  "description": "Sensor readings: sensor_id, readings array, timestamp",
+  "type": "object",
+  "properties": {
+    "sensor_id": {
+      "type": "string",
+      "description": "Unique identifier of the sensor"
+    },
+    "readings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string", "description": "Reading type (e.g. temperature, ph)" },
+          "value": { "type": "number", "description": "Numeric value" },
+          "unit": { "type": "string", "description": "Unit of measure" }
+        },
+        "required": ["type", "value"]
+      },
+      "minItems": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the readings were taken"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 }
+      },
+      "required": ["lat", "lon"]
+    }
+  },
+  "required": ["sensor_id", "readings", "timestamp"],
+  "additionalProperties": false
+}

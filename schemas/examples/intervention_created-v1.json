@@ -1,0 +1,9 @@
+{
+  "intervention_id": "int-001",
+  "campaign_id": "camp-001",
+  "h3_ids": ["891f1d48b9fffff", "891f1d48b8fffff"],
+  "type": "beach_cleanup",
+  "status": "scheduled",
+  "tenant_id": "tenant-01",
+  "timestamp": "2025-03-05T14:00:00.000Z"
+}

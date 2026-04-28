@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://blue-resilience/schemas/events/pmds_dataset_ingested/v1.json",
+  "title": "pmds_dataset_ingested payload v1",
+  "description": "Federated/ODIS-like dataset ingestion event",
+  "type": "object",
+  "properties": {
+    "dataset_id": {
+      "type": "string",
+      "description": "Unique identifier of the ingested dataset"
+    },
+    "source_uri": {
+      "type": "string",
+      "format": "uri",
+      "description": "URI or reference to the source dataset"
+    },
+    "ingestion_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the dataset was ingested"
+    },
+    "summary": {
+      "type": "object",
+      "description": "Summary stats: record counts, bbox, etc.",
+      "properties": {
+        "record_count": { "type": "integer", "minimum": 0 },
+        "bbox": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Optional [min_lon, min_lat, max_lon, max_lat]"
+        }
+      }
+    }
+  },
+  "required": ["dataset_id", "source_uri", "ingestion_timestamp", "summary"],
+  "additionalProperties": false
+}

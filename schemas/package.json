@@ -1,0 +1,16 @@
+{
+  "name": "@blue-resilience/schemas",
+  "version": "1.0.0",
+  "description": "Data contracts and JSON Schemas for Blue Resilience events (M4)",
+  "private": true,
+  "scripts": {
+    "validate-schemas": "node scripts/validate-schemas.js",
+    "test": "node scripts/validate-schemas.js --test",
+    "generate-types": "node scripts/generate-types.js"
+  },
+  "devDependencies": {
+    "ajv": "^8.12.0",
+    "ajv-formats": "^2.1.1",
+    "json-schema-to-typescript": "^15.0.4"
+  }
+}

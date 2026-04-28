@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://blue-resilience/schemas/events/cleanup_logged/v1.json",
+  "title": "cleanup_logged payload v1",
+  "description": "App-reported cleanup event: coordinates, date, weight, material type",
+  "type": "object",
+  "properties": {
+    "observation_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the cleanup was observed"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 }
+      },
+      "required": ["lat", "lon"]
+    },
+    "weight_kg": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Weight of collected material in kg"
+    },
+    "material_type": {
+      "type": "string",
+      "description": "Type of material (e.g. plastic, metal, organic)"
+    },
+    "user_id": { "type": "string", "description": "Optional user identifier" },
+    "device_id": { "type": "string", "description": "Optional device identifier" },
+    "photo_ref": { "type": "string", "format": "uri", "description": "Optional reference to photo/evidence" }
+  },
+  "required": ["observation_date", "location", "weight_kg", "material_type"],
+  "additionalProperties": false
+}

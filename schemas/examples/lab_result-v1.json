@@ -1,0 +1,7 @@
+{
+  "sample_id": "sample-abc-123",
+  "lab_id": "lab-01",
+  "analysis_type": "microplastics",
+  "results": { "count_per_kg": 120, "polymer_count": 5 },
+  "timestamp": "2025-03-05T10:00:00.000Z"
+}

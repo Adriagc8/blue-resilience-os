@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://blue-resilience/schemas/envelope.json",
+  "title": "Event envelope",
+  "description": "Standard envelope wrapping every message (M3 → SQS → workers)",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the event"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "cleanup_logged",
+        "iot_signal",
+        "lab_result",
+        "pmds_dataset_ingested",
+        "intervention_created",
+        "intervention_updated"
+      ],
+      "description": "Type of event; payload is validated against events/<event_type>/v<schema_version>.json"
+    },
+    "source": {
+      "type": "string",
+      "description": "Origin of the event (app, sensor, lab, api, etc.)"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 date-time"
+    },
+    "schema_version": {
+      "type": "string",
+      "description": "Version of the payload schema (e.g. \"1\", \"2\")"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Event-specific payload; validated against events/<event_type>/v<schema_version>.json"
+    }
+  },
+  "required": ["event_id", "event_type", "source", "timestamp", "schema_version", "payload"],
+  "additionalProperties": false
+}
